@@ -1,35 +1,32 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-void allButMe(float *A, float*B, int n){
-    if (n == 1) {
-        B[0] = 1;
+void allButMe(vector<float> &A, vector<float> &B, int start, int end) {
+    if (end - start == 1) {
+        B[start] = 1;
         return;
     }
-    int m = n/2; 
-    allButMe(A, B, m);
-    allButMe(A+m, B+m, n-m);
-    float s = A[0] * B[0];
-    float t = A[m] * B[m];
-    for (int i = 0; i < m; i++) {
-        B[i] *= t;
-    }
-    for (int i = m; i < n; i++) {
-        B[i] *= s;
-    }
+    int mid = (start + end) / 2;
+    allButMe(A, B, start, mid);
+    allButMe(A, B, mid, end);
+
+    float left_prod = A[start] * B[start];
+    float right_prod = A[mid] * B[mid];
+    for (int i = start; i < mid; i++) B[i] *= right_prod;
+    for (int i = mid; i < end; i++) B[i] *= left_prod;
 }
  
 int main(){
     int n;
     cout << "Enter the number of elements: ";
     cin >> n;
-    float A[n], B[n];
+    vector<float> A(n), B(n);
     cout << "Enter the elements: ";
     for (int i = 0; i < n; i++) {
         cin >> A[i];
     }
     
-    allButMe(A, B, n);
+    allButMe(A, B, 0, n);
 
     cout << "The array after multiplying all elements except the current element is: ";
     for (int i = 0; i < n; i++) {
